@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* Colours come from src/config/palettes.ts. Sizes and shapes are set here. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-night: var(--c-night);
+  --color-wine: var(--c-wine);
+  --color-lip: var(--c-lip);
+  --color-lip-dark: var(--c-lip-dark);
+  --color-blush: var(--c-blush);
+  --color-petal: var(--c-petal);
+  --color-lamp: var(--c-lamp);
+  --color-lamp-light: var(--c-lamp-light);
+  --color-faded: var(--c-faded);
+  --color-fold: var(--c-fold);
+  --font-sans: var(--font-body), "Gill Sans", "Trebuchet MS", sans-serif;
+  --font-invite: var(--font-display), Georgia, serif;
+}
+
+@theme {
+  /* Where the row of links gives way to the Menu button, and where phones begin. */
+  --breakpoint-nav: 56.3125rem;
+  --breakpoint-phone: 43.8125rem;
+
+  /* Page edges, and the space above and below a section. */
+  --spacing-gutter: clamp(20px, 4.4vw, 64px);
+  --spacing-gap: clamp(56px, 8.8vw, 144px);
+
+  /* Loud: one to a screen. */
+  /* These two also shrink on short screens, so the button stays in view. */
+  --text-hero: clamp(82px, min(13.4vw, 23svh), 214px);
+  --text-hero--line-height: 0.8;
+  --text-cover: clamp(78px, 12vw, 192px);
+  --text-cover--line-height: 0.9;
+  --text-title: clamp(68px, 10.6vw, 168px);
+  --text-title--line-height: 0.9;
+  --text-occasion: clamp(68px, min(11vw, 20svh), 176px);
+  --text-occasion--line-height: 0.84;
+
+  /* Clear: opens a section. */
+  --text-ask: clamp(60px, 9vw, 140px);
+  --text-ask--line-height: 0.94;
+  --text-section: clamp(54px, 8vw, 124px);
+  --text-section--line-height: 0.9;
+  --text-side: clamp(56px, 7.2vw, 110px);
+  --text-side--line-height: 0.9;
+  --text-dish: clamp(46px, 6.2vw, 92px);
+  --text-dish--line-height: 0.94;
+
+  /* Useful: dates, names and questions. */
+  --text-item: clamp(36px, 4vw, 58px);
+  --text-item--line-height: 1;
+  --text-small-item: clamp(34px, 3.1vw, 44px);
+  --text-small-item--line-height: 1.02;
+  --text-note: 33px;
+  --text-note--line-height: 1.05;
+
+  /* Plain: everything to read. */
+  --text-lead: clamp(22px, 1.8vw, 26px);
+  --text-lead--line-height: 1.36;
+  --text-body: 21px;
+  --text-body--line-height: 1.42;
+  --text-fine: 18px;
+  --text-fine--line-height: 1.45;
+
+  --shadow-card: 0 30px 60px -34px rgb(38 4 15 / 0.6);
+}
+
+@layer base {
+  html {
+    background: var(--color-night);
+    color: var(--color-wine);
+  }
+  body {
+    background: var(--color-blush);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+  p {
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+/* The invitation lettering. */
+/* On phones both headlines follow the width, so they keep their line breaks. */
+@media (width < 701px) {
+  :root {
+    --text-hero: min(21vw, 86px);
+    --text-occasion: min(17.4vw, 72px);
+  }
+}
+
+@utility invite {
+  font-family: var(--font-invite);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* Paper is square. Anything you can press is round. */
+@utility btn {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 17px 32px 19px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  transition: background-color 250ms;
+}
+@utility btn-lip {
+  @apply btn;
+  background: var(--color-lip);
+  color: #ffffff;
+  &:hover {
+    background: var(--color-lip-dark);
+  }
+}
+@utility btn-lamp {
+  @apply btn;
+  background: var(--color-lamp);
+  color: var(--color-wine);
+  &:hover {
+    background: var(--color-lamp-light);
+  }
+}
+@utility pill {
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  min-height: 50px;
+  padding: 11px 20px 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    background-color 250ms,
+    color 250ms;
+}
+/* A choice on a pale page, and one on a dark photo. */
+@utility pill-pale {
+  @apply pill;
+  &:hover {
+    background: #ffffff;
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-wine);
+    border-color: var(--color-wine);
+    color: #ffffff;
+  }
+}
+@utility pill-dark {
+  @apply pill;
+  border-color: rgb(255 255 255 / 0.72);
+  color: #ffffff;
+  &:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-lamp);
+    border-color: var(--color-lamp);
+    color: var(--color-wine);
+  }
+}
+@utility link {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+@utility paper {
+  background: #ffffff;
+  color: var(--color-wine);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  padding: clamp(36px, 4.2vw, 64px) clamp(22px, 3.6vw, 56px);
+}
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  border: 2px solid var(--color-wine);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--color-wine);
+  padding: 12px 24px;
+  font-size: 22px;
+  text-align: center;
+  &[aria-invalid="true"] {
+    border-color: var(--color-lip);
+    box-shadow: 0 0 0 2px var(--color-lip);
+  }
+}
+
+/* A day on the calendar. The mark says what it is: the day, the quiet weeks, or a date in the plan. */
+.day {
+  aspect-ratio: 1;
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding-bottom: 0.12em;
+  font-family: var(--font-invite);
+  font-weight: 700;
+  font-size: clamp(23px, 2.5vw, 33px);
+  line-height: 1;
+  transition: background-color 200ms;
+}
+.day[data-mark="quiet"] {
+  background: #ffffff;
+}
+.day[data-mark="ring"] {
+  border-color: var(--color-wine);
+}
+.day:hover {
+  background: var(--color-wine);
+  color: #ffffff;
+}
+.day[aria-pressed="true"] {
+  background: var(--color-lip);
+  color: #ffffff;
+}
+.day[aria-disabled="true"] {
+  background: transparent;
+  color: inherit;
+  cursor: default;
+  opacity: 0.62;
+}
+
+/* Something that unfolds when you ask for it. */
+.unfold {
+  animation: unfold 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The shadows that keep words readable on photos. */
+.dusk-hero {
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-night) 50%, transparent),
+    transparent 18%,
+    transparent 40%,
+    color-mix(in srgb, var(--color-night) 72%, transparent) 74%,
+    var(--color-night)
+  );
+}
+.dusk-photo {
+  background: linear-gradient(
+    transparent 34%,
+    color-mix(in srgb, var(--color-night) 76%, transparent) 68%,
+    var(--color-night) 96%
+  );
+}
+.dusk-steps {
+  background: linear-gradient(
+    color-mix(in srgb, var(--color-night) 42%, transparent),
+    color-mix(in srgb, var(--color-night) 20%, transparent) 60%,
+    color-mix(in srgb, var(--color-night) 50%, transparent)
+  );
+}
+.lights-off {
+  background: radial-gradient(
+    circle at 55% 26%,
+    color-mix(in srgb, var(--color-night) 60%, transparent),
+    var(--color-night) 40%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Until the motion script takes over, the page waits in the dark. The class is only added
+   when scripts run and the visitor allows motion. */
+html.motion [data-m]:not([data-m="lamp"]) {
+  visibility: hidden;
+}
+html.motion [data-m="lamp"] {
+  opacity: 0.94;
+}
+
+/* The page stays put behind the open menu. */
+html:has(dialog.menu[open]) {
+  overflow: hidden;
+}
+dialog.menu {
+  max-width: none;
+  max-height: none;
+}
+dialog.menu::backdrop {
+  background: var(--color-lip);
+}
